@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "OTOS",
+  "version": "1.0",
+  "description": "AI Productivity Coach",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "storage",
+    "identity",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.tiktok.com/*",
+    "*://*.instagram.com/*",
+    "*://*.netflix.com/*",
+    "*://*.youtube.com/*",
+    "*://*.hulu.com/*",
+    "*://*.disneyplus.com/*",
+    "*://*.spotify.com/*",
+    "https://otos-brain-ahtxnvpqo-shakil-musthafas-projects.vercel.app/api/get-reminder",
+    "https://www.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.tiktok.com/*",
+        "*://*.instagram.com/*",
+        "*://*.netflix.com/*",
+        "*://*.youtube.com/*",
+        "*://*.hulu.com/*",
+        "*://*.disneyplus.com/*",
+        "*://*.spotify.com/*"
+      ],
+      "js": ["content_script.js"]
+    }
+  ],
+  "oauth2": {
+    "client_id": "669473721012-nk5igmo63mofg5u2johei7ovjia1g344.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/calendar.readonly"
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTOS</title>
+  <style>
+    body {
+      width: 280px;
+      padding: 18px;
+      background: linear-gradient(135deg, #f5e6d3 0%, #efe0d1 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    }
+    h1 {
+      color: #8b4513;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      letter-spacing: -0.3px;
+    }
+    button {
+      color: #f5e6d3;
+      padding: 10px 12px;
+      border-radius: 8px;
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+    #login-button {
+      background-color: #a85c3a;
+      box-shadow: 0 2px 8px rgba(168, 92, 58, 0.25);
+    }
+    #login-button:hover {
+      background-color: #9a4f2f;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(168, 92, 58, 0.35);
+    }
+    #logout-button {
+      background-color: #c99858;
+      box-shadow: 0 2px 8px rgba(201, 152, 88, 0.25);
+    }
+    #logout-button:hover {
+      background-color: #b8874a;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(201, 152, 88, 0.35);
+    }
+    #status-message {
+      color: #a85c3a;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    #calendar-events {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #e0d5ca;
+    }
+    #calendar-events h2 {
+      color: #8b4513;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0 0 12px 0;
+      letter-spacing: 0.4px;
+    }
+    .event-item {
+      background-color: #eddcc7;
+      padding: 10px 13px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      color: #5d3a1f;
+      font-size: 0.9rem;
+      border-left: 3px solid #c99858;
+    }
+    .event-time {
+      color: #a87547;
+      font-size: 0.8rem;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .no-events {
+      color: #a87547;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+    .loading {
+      color: #a87547;
+      font-size: 0.9rem;
+    }
+    #preview-button {
+      background-color: #a85c3a !important;
+      margin-bottom: 10px;
+    }
+    #preview-button:hover {
+      background-color: #9a4f2f !important;
+    }
+    #preview-result {
+      color: #000000;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      padding: 12px;
+      background-color: #eddcc7;
+      border-radius: 6px;
+      font-weight: 600;
+      line-height: 1.5;
+      border: 1px solid #d4b5a0;
+    }
+  </style>
+</head>
+<body>
+  <h1>OTOS</h1>
+  <button id="login-button" type="button" style="display: none;">
+    Connect Google Calendar
+  </button>
+  <button id="logout-button" type="button" style="display: none;">
+    Disconnect Google
+  </button>
+  <div id="status-message"></div>
+  <div id="calendar-events" style="display: none;">
+    <h2>Today's Events</h2>
+    <button id="preview-button" style="margin-bottom:8px; background:#000101;">Preview AI Reminder</button>
+    <div id="preview-result" style="color:#000000; font-size:0.85rem; margin-bottom:8px;"></div>
+    <div id="events-list"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
